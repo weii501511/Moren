@@ -1,5 +1,5 @@
 /* offline cache for 墨刃4: everything is in index.html, so one cache entry per file is enough */
-const CACHE = 'moren4-de0ab11bb3';
+const CACHE = 'moren4-17dee7300c';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 
