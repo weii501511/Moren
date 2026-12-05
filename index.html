@@ -64,8 +64,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #b-grade{position:fixed;z-index:5;right:9%;top:calc(27% + 70px);pointer-events:none;text-align:center;opacity:0}
 #b-grade img{display:block;width:86px;height:auto;transform:rotate(-8deg)}
 #b-grade span{display:block;margin-top:4px;font:900 15px/1 var(--font,serif);color:#b8321f;letter-spacing:2px}
-#b-grade.stamp{animation:stamp 2.4s ease forwards}
-@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(6deg)}12%{opacity:1;transform:scale(.92)}18%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+#b-grade.gs{animation:gstamp 2.4s ease forwards}
+@keyframes gstamp{0%{opacity:0;transform:scale(2.4) rotate(6deg)}12%{opacity:1;transform:scale(.92)}18%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 #rage-rim{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s;box-shadow:inset 0 0 70px 22px rgba(184,50,31,.5)}
 body.rage #rage-rim{opacity:1;animation:rim 1.1s ease-in-out infinite alternate}
 @keyframes rim{from{box-shadow:inset 0 0 60px 16px rgba(184,50,31,.38)}to{box-shadow:inset 0 0 90px 28px rgba(184,50,31,.6)}}
@@ -5101,7 +5101,8 @@ function showGrade(res) {
   const url = gradeURL(res.g);
   el.hidden = !url; if (!url) return;
   el.querySelector('img').src = url; el.querySelector('span').textContent = GRADES[res.g].name;
-  el.classList.remove('stamp'); void el.offsetWidth; el.classList.add('stamp');
+  el.classList.remove('gs'); void el.offsetWidth; el.classList.add('gs');
+  el.onanimationend = () => { el.classList.remove('gs'); el.hidden = true; };   // 蓋完淡出後收起來
 }
 
 /* ---------- 大首領：每局不重複；困難第 30 關有一半機率是自己的宿敵；地獄第 30 關是墨凰 ---------- */
